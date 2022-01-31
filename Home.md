@@ -11,6 +11,7 @@
 - [Why can I not drag my prefabs into the array in the editor?](#why-can-i-not-drag-my-prefabs-into-the-array-in-the-editor)
 - [How do you handle bunker destruction?](#how-do-you-handle-bunker-destruction)
 - [How do you implement the mystery ship?](#how-do-you-implement-the-mystery-ship)
+- [Collisions are not working between the invaders and the player](#collisions-are-not-working-between-the-invaders-and-the-player)
 
 ---
 
@@ -69,3 +70,9 @@ I did not include the functionality for the mystery ship in the video as I did n
 The mystery ship keeps track of its direction and moves left or right accordingly inside the `Update` function. It checks to see if it hits the edge of the screen (just like the invaders) and then "despawns". We use Unity's `Invoke` function to respawn it after 30 seconds. This cycle continues on repeat.
 
 See the `MysteryShip.cs` script here: https://github.com/zigurous/unity-space-invaders-tutorial/blob/main/Assets/Scripts/MysteryShip.cs
+
+---
+
+### Collisions are not working between the invaders and the player
+
+I regrettably forgot to include one clip in the video showing me add a `Rigidbody2D` component to the "Invader_Base" prefab. In order for collision to occur between two objects, they both need colliders, and at least one of them needs a rigidbody. This means you could also add the rigidbody component to the player. In either case, set the `Body Type` property on the rigidbody to `Kinematic`. This is because we don't want to simulate the physics of the object, we only care about collision detection.
