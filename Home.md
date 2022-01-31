@@ -10,6 +10,7 @@
 - [Why not use colliders to detect when invaders hit the edge of the screen?](#why-not-use-colliders-to-detect-when-invaders-hit-the-edge-of-the-screen)
 - [Why can I not drag my prefabs into the array in the editor?](#why-can-i-not-drag-my-prefabs-into-the-array-in-the-editor)
 - [How do you handle bunker destruction?](#how-do-you-handle-bunker-destruction)
+- [How do you implement the mystery ship?](#how-do-you-implement-the-mystery-ship)
 
 ---
 
@@ -58,3 +59,13 @@ Whenever a projectile enters the trigger area of a bunker, we have to check for 
 Relevant source code:
 - Bunker: https://github.com/zigurous/unity-space-invaders-tutorial/blob/main/Assets/Scripts/Bunker.cs#L7-L125
 - Projectile: https://github.com/zigurous/unity-space-invaders-tutorial/blob/main/Assets/Scripts/Projectile.cs#L28-L45
+
+---
+
+### How do you implement the mystery ship?
+
+I did not include the functionality for the mystery ship in the video as I did not want the video to be any longer than it already is. However, I have included the source code for this in the [full project](https://github.com/zigurous/unity-space-invaders-tutorial) available here on GitHub.
+
+The mystery ship keeps track of its direction and moves left or right accordingly inside the `Update` function. It checks to see if it hits the edge of the screen (just like the invaders) and then "despawns". We use Unity's `Invoke` function to respawn it after 30 seconds. This cycle continues on repeat.
+
+See the `MysteryShip.cs` script here: https://github.com/zigurous/unity-space-invaders-tutorial/blob/main/Assets/Scripts/MysteryShip.cs
