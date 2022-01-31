@@ -8,6 +8,7 @@
 
 - [Where can I download the sprites?](#where-can-i-download-the-sprites)
 - [Why not use colliders to detect when invaders hit the edge of the screen?](#why-not-use-colliders-to-detect-when-invaders-hit-the-edge-of-the-screen)
+- [Why can I not drag my prefabs into the array in the editor?](#why-can-i-not-drag-my-prefabs-into-the-array-in-the-editor)
 
 ---
 
@@ -30,3 +31,15 @@ We could use colliders to detect when invaders hit the edge of the screen, but t
 You might think using colliders prevents needing much code at all, and in most cases that's true, but for this particular use case it ends up require more code and code that is more complex. Although we took a manual approach of checking when invaders hit the edge of the screen using custom code, it ends up being a lot simpler.
 
 Here is the relevant code for the solution used in the video: https://github.com/zigurous/unity-space-invaders-tutorial/blob/main/Assets/Scripts/Invaders.cs#L89-L114
+
+---
+
+### Why can I not drag my prefabs into the array in the editor?
+
+At around [25:20](https://www.youtube.com/watch?v=qWDQgmdUzWI&t=25m20s) in the video, I drag my prefabs into the array on the Invaders component. If you are unable to do this, it is most likely because the `Invader.cs` script is missing from your prefabs. When we declare that array of prefabs in code, we specifically declare it as an array of `Invader`, as seen here:
+
+```csharp
+public Invader[] prefabs = new Invader[5];
+```
+
+This means the code is expecting each of the game objects to have the `Invader.cs` script attached to it. The Unity editor is smart enough to know this, so it prevents you from assigning any game object to the array that is missing the script.
