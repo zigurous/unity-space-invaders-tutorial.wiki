@@ -9,6 +9,7 @@
 - [Where can I download the sprites?](#where-can-i-download-the-sprites)
 - [Why not use colliders to detect when invaders hit the edge of the screen?](#why-not-use-colliders-to-detect-when-invaders-hit-the-edge-of-the-screen)
 - [Why can I not drag my prefabs into the array in the editor?](#why-can-i-not-drag-my-prefabs-into-the-array-in-the-editor)
+- [How do you handle bunker destruction?](#how-do-you-handle-bunker-destruction)
 
 ---
 
@@ -43,3 +44,17 @@ public Invader[] prefabs = new Invader[5];
 ```
 
 This means the code is expecting each of the game objects to have the `Invader.cs` script attached to it. The Unity editor is smart enough to know this, so it prevents you from assigning any game object to the array that is missing the script.
+
+---
+
+### How do you handle bunker destruction?
+
+I intentionally did not include this in the video because it's pretty complex and would have taken a lot of time to implement. I did, however, include this functionality in the [full project](https://github.com/zigurous/unity-space-invaders-tutorial) available here on GitHub.
+
+Most of the logic exists in the `Bunker.cs` script and a little bit in the `Projectile.cs` script. To destroy the bunker, we use a "splat" texture and overlap it on the bunker. For every pixel that is shared across both the bunker and the "splat" texture, that pixel becomes transparent, thus creating holes.
+
+Whenever a projectile enters the trigger area of a bunker, we have to check for collision manually by seeing if the pixel that was hit is transparent or not. If the pixel is transparent, the projectile continues moving through, otherwise it is destroyed and causes a "splat" on the bunker.
+
+Relevant source code:
+- Bunker: https://github.com/zigurous/unity-space-invaders-tutorial/blob/main/Assets/Scripts/Bunker.cs#L7-L125
+- Projectile: https://github.com/zigurous/unity-space-invaders-tutorial/blob/main/Assets/Scripts/Projectile.cs#L28-L45
