@@ -6,12 +6,19 @@
 
 ## FAQs
 
+- [Is the source project free to use anywhere?](#is-the-source-project-free-to-use-anywhere)
 - [Where can I download the sprites?](#where-can-i-download-the-sprites)
 - [Why not use colliders to detect when invaders hit the edge of the screen?](#why-not-use-colliders-to-detect-when-invaders-hit-the-edge-of-the-screen)
 - [Why can I not drag my prefabs into the array in the editor?](#why-can-i-not-drag-my-prefabs-into-the-array-in-the-editor)
 - [How do you handle bunker destruction?](#how-do-you-handle-bunker-destruction)
 - [How do you implement the mystery ship?](#how-do-you-implement-the-mystery-ship)
 - [Collisions are not working between the invaders and the player](#collisions-are-not-working-between-the-invaders-and-the-player)
+
+---
+
+### Is the source project free to use anywhere?
+
+Yes, you are free to use the source project of any of my tutorials for any purpose. However, keep in mind there still may be copyright and/or trademark laws that apply to the original material since most of the games I create for my tutorials are not original works by me. I make my tutorials for educational purposes only, but you are responsible for how you use the materials.
 
 ---
 
