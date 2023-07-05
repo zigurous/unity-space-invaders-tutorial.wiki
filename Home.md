@@ -40,8 +40,6 @@ We could use colliders to detect when invaders hit the edge of the screen, but t
 
 You might think using colliders prevents needing much code at all, and in most cases that's true, but for this particular use case it ends up requiring more code and code that is more complex. Although we took a manual approach of checking when invaders hit the edge of the screen using custom code, it ends up being a lot simpler.
 
-Here is the relevant code for the solution used in the video: https://github.com/zigurous/unity-space-invaders-tutorial/blob/main/Assets/Scripts/Invaders.cs#L89-L114
-
 ---
 
 ### Why can I not drag my prefabs into the array in the editor?
@@ -65,8 +63,8 @@ Most of the logic exists in the `Bunker.cs` script and a little bit in the `Proj
 Whenever a projectile enters the trigger area of a bunker, we have to check for collision manually by seeing if the pixel that was hit is transparent or not. If the pixel is transparent, the projectile continues moving through, otherwise it is destroyed and causes a "splat" on the bunker.
 
 Relevant source code:
-- Bunker: https://github.com/zigurous/unity-space-invaders-tutorial/blob/main/Assets/Scripts/Bunker.cs#L7-L125
-- Projectile: https://github.com/zigurous/unity-space-invaders-tutorial/blob/main/Assets/Scripts/Projectile.cs#L28-L45
+- Bunker: https://github.com/zigurous/unity-space-invaders-tutorial/blob/main/Assets/Scripts/Bunker.cs#L5-L127
+- Projectile: https://github.com/zigurous/unity-space-invaders-tutorial/blob/main/Assets/Scripts/Projectile.cs#L21-L38
 
 ---
 
